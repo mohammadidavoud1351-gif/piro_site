@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درباره پیرو | PIRO — ساده، مدرن، مینیمال</title>
+<meta name="description" content="پیرو یک تیم خلاق تولید و طراحی مبلمان با تمرکز بر فرم‌های ارگانیک، مواد باکیفیت و طراحی مینیمال است.">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* ===== ABOUT PAGE ===== */
+
+  /* Cinematic hero */
+  .ab-hero { position:relative; height:100svh; min-height:600px; overflow:hidden; }
+  .ab-hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ab-hero img.fallback { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ab-hero-overlay { position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(10,8,6,0.12) 0%, rgba(10,8,6,0.60) 100%); }
+  .ab-hero-content {
+    position:absolute; bottom:0; left:0; right:0;
+    padding:clamp(50px,7vw,90px) var(--gut);
+    color:#fff; z-index:2;
+  }
+  .ab-hero-content .eyebrow { color:rgba(255,255,255,0.72); margin-bottom:18px; display:block; }
+  .ab-hero-content h1 {
+    font-family:var(--font-lat); font-weight:200;
+    font-size:clamp(44px,7vw,96px); line-height:1.02;
+    letter-spacing:-0.03em; margin-bottom:10px;
+  }
+  .ab-hero-content .tagline {
+    font-size:clamp(17px,1.8vw,22px); opacity:0.88;
+    font-weight:300; letter-spacing:0.02em;
+  }
+
+  /* Manifesto */
+  .manifesto { max-width:900px; margin:0 auto;
+    padding:clamp(80px,10vw,140px) var(--gut); text-align:center; }
+  .manifesto blockquote {
+    font-family:var(--font-lat); font-weight:200;
+    font-size:clamp(24px,3.4vw,44px); line-height:1.45;
+    letter-spacing:-0.01em; color:var(--ink);
+    border:none; margin:0; padding:0;
+  }
+  .manifesto blockquote .fa {
+    display:block; font-family:var(--font-fa); font-weight:300;
+    font-size:clamp(16px,1.8vw,22px); color:var(--ink-soft);
+    margin-top:20px; letter-spacing:0.02em;
+  }
+  .manifesto cite {
+    display:block; margin-top:40px;
+    font-family:var(--font-lat); font-size:12px;
+    letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--burgundy); font-style:normal;
+  }
+
+  /* Pillars — 3 columns like Minotti */
+  .pillars { background:var(--bg-warm); }
+  .pillars-inner {
+    max-width:var(--maxw); margin:0 auto;
+    padding:clamp(70px,9vw,120px) var(--gut);
+    display:grid; grid-template-columns:repeat(3,1fr); gap:60px;
+  }
+  .pillar { border-top:1px solid var(--line); padding-top:32px; }
+  .pillar .num {
+    font-family:var(--font-lat); font-size:11px;
+    letter-spacing:0.18em; color:var(--burgundy);
+    text-transform:uppercase; margin-bottom:22px; display:block;
+  }
+  .pillar h3 {
+    font-family:var(--font-lat); font-weight:300;
+    font-size:clamp(22px,2vw,30px); margin-bottom:8px;
+  }
+  .pillar .h3-fa {
+    font-family:var(--font-fa); font-size:14px;
+    color:var(--burgundy); margin-bottom:18px; display:block;
+  }
+  .pillar p { font-size:15px; line-height:1.95; color:var(--ink-soft); }
+
+  /* Full-width image + text split */
+  .ab-split { display:grid; grid-template-columns:1fr 1fr; min-height:600px; }
+  .ab-split .media { position:relative; overflow:hidden; }
+  .ab-split .media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 0.9s var(--ease); }
+  .ab-split:hover .media img { transform:scale(1.03); }
+  .ab-split .copy {
+    display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(50px,6vw,100px);
+  }
+  .ab-split .copy h2 {
+    font-family:var(--font-lat); font-weight:200;
+    font-size:clamp(28px,3vw,44px); line-height:1.1;
+    margin:16px 0 22px;
+  }
+  .ab-split .copy h2 .fa {
+    display:block; font-family:var(--font-fa);
+    font-weight:300; font-size:0.52em;
+    color:var(--grey); margin-top:8px;
+  }
+  .ab-split .copy p { font-size:15.5px; line-height:2; color:var(--ink-soft); margin-bottom:18px; }
+
+  /* Address / Contact section */
+  .ab-contact { background:var(--ink); color:#fff; }
+  .ab-contact-inner {
+    max-width:var(--maxw); margin:0 auto;
+    padding:clamp(70px,9vw,110px) var(--gut);
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:60px;
+  }
+  .ab-contact h2 {
+    font-family:var(--font-lat); font-weight:200;
+    font-size:clamp(28px,3.5vw,50px); line-height:1.1;
+    grid-column:1/-1; margin-bottom:16px;
+  }
+  .ab-contact h2 .fa {
+    display:block; font-family:var(--font-fa);
+    font-size:0.48em; color:#9A968F; margin-top:8px;
+  }
+  .ab-contact-col h4 {
+    font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:#fff;
+    margin-bottom:20px;
+  }
+  .ab-contact-col p, .ab-contact-col a {
+    font-size:14.5px; color:#9A968F; line-height:2;
+    display:block; transition:color 0.2s;
+  }
+  .ab-contact-col a:hover { color:#fff; }
+  .ab-contact-col svg {
+    width:16px; height:16px; stroke:var(--burgundy-light);
+    fill:none; stroke-width:1.5; margin-left:8px;
+    vertical-align:middle;
+  }
+
+  /* Stats */
+  .ab-stats {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,0.1);
+    margin-top:60px;
+  }
+  .ab-stat { padding:36px 0; border-left:1px solid rgba(255,255,255,0.1); padding-right:30px; }
+  .ab-stat:first-child { border-left:none; padding-right:0; }
+  .ab-stat .n { font-family:var(--font-lat); font-weight:200; font-size:clamp(36px,4vw,56px); color:#fff; }
+  .ab-stat .l { font-size:13px; color:#9A968F; margin-top:4px; }
+
+  @media (max-width:1000px) {
+    .pillars-inner { grid-template-columns:1fr 1fr; gap:40px; }
+    .ab-split { grid-template-columns:1fr; }
+    .ab-split .media { min-height:400px; }
+    .ab-contact-inner { grid-template-columns:1fr 1fr; }
+    .ab-contact h2 { grid-column:1/-1; }
+    .ab-stats { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px) {
+    .pillars-inner { grid-template-columns:1fr; gap:36px; }
+    .ab-contact-inner { grid-template-columns:1fr; gap:40px; }
+    .ab-stats { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" data-en="FREE DELIVERY IN TEHRAN &nbsp;·&nbsp; <span class='lat'>ارسال رایگان برای استان تهران</span>">ارسال رایگان برای استان تهران &nbsp;·&nbsp; <span class="lat">FREE DELIVERY IN TEHRAN</span></div>
+
+<header>
+  <div class="header-row">
+    <a href="index.html" class="logo lat">PI<b>R</b>O</a>
+    <nav>
+      <ul class="mainnav">
+        <li><a href="index.html" data-en="Home">خانه</a></li>
+        <li class="has-mega">
+          <a href="javascript:void(0)" data-en="Shop ▾">فروشگاه ▾</a>
+          <div class="mega"><div class="mega-inner">
+            <div class="mega-col"><h4 data-en="Living Room"><a href="shop.html?cat=living" style="color:inherit">نشیمن</a></h4><ul><li><a href="shop.html?cat=living" data-en="Sofa">کاناپه</a></li><li><a href="shop.html?cat=living" data-en="Armchair">مبل راحتی</a></li><li><a href="shop.html?cat=living" data-en="Chair">صندلی</a></li><li><a href="shop.html?cat=living" data-en="Bench & Stool">نیمکت و استول</a></li></ul></div>
+            <div class="mega-col"><h4 data-en="Bedroom"><a href="shop.html?cat=bedroom" style="color:inherit">سرویس خواب</a></h4><ul><li><a href="shop.html?cat=bedroom" data-en="Bed">تخت‌خواب</a></li><li><a href="shop.html?cat=bedroom" data-en="Nightstand">پاتختی</a></li><li><a href="shop.html?cat=bedroom" data-en="Dresser">دراور</a></li></ul></div>
+            <div class="mega-col"><h4 data-en="Tables"><a href="shop.html?cat=tables" style="color:inherit">میز</a></h4><ul><li><a href="shop.html?cat=tables" data-en="Dining Table">میز ناهارخوری</a></li><li><a href="shop.html?cat=tables" data-en="Coffee Table">میز جلو مبلی</a></li><li><a href="shop.html?cat=tables" data-en="Side Table">عسلی</a></li><li><a href="shop.html?cat=tables" data-en="Bar Table">میز بار</a></li></ul></div>
+            <div class="mega-col"><h4 data-en="Console & Accessories">کنسول و اکسسوری</h4><ul><li><a href="shop.html" data-en="Console & Sideboard">کنسول و سایدبورد</a></li><li><a href="shop.html?cat=console" data-en="TV Unit">میز تلویزیون</a></li><li><a href="shop.html?cat=accessories" data-en="Mirror & Shelf">آینه و شلف</a></li><li><a href="shop.html?cat=accessories" data-en="Lighting">روشنایی</a></li></ul></div>
+            <a href="product.html" class="mega-feature"><div class="wood-fill"></div><span class="tag" data-en="New · NEW">جدید · NEW</span><h5 class="lat">Alto Bar Table</h5><p data-en="Alto Bar Table — Natural Wood">میز بار آلتو — چوب طبیعی</p></a>
+          </div></div>
+        </li>
+        <li class="has-mega">
+          <a href="#" data-en="Designers ▾">طراحان ▾</a>
+          <div class="mega"><div class="mega-inner">
+            <div class="mega-col"><h4 data-en="Piro Design Team">تیم طراحی پیرو</h4><ul><li><a href="about.html" data-en="Piro Design Studio">استودیو طراحی پیرو</a></li><li><a href="about.html" data-en="Design Philosophy">فلسفه طراحی</a></li><li><a href="about.html" data-en="Craftsmanship Process">روند ساخت</a></li></ul></div>
+            <div class="mega-col"><h4 data-en="Collaboration">همکاری</h4><ul><li><a href="#" data-en="Architects & Designers">معماران و دیزاینرها</a></li><li><a href="#" data-en="Commercial Projects">پروژه‌های تجاری</a></li><li><a href="#" data-en="Partnership Request">درخواست همکاری</a></li></ul></div>
+            <div class="mega-col"></div><div class="mega-col"></div>
+            <a href="about.html" class="mega-feature"><div class="wood-fill"></div><span class="tag" data-en="Studio">استودیو</span><h5 class="lat">Design Studio</h5><p data-en="Designers who bring wood to life">طراحانی که چوب را زنده می‌کنند</p></a>
+          </div></div>
+        </li>
+        <li><a href="catalogue.html" data-en="Catalogue">کاتالوگ</a></li>
+        <li><a href="#" data-en="Installments">فروش اقساطی</a></li>
+        <li><a href="about.html" style="color:var(--burgundy)" data-en="About">درباره ما</a></li>
+        <li><a href="#" data-en="Contact">تماس</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      <a id="authBtn" href="account.html" class="auth-header-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="authBtnTxt" data-en="Sign In | Register">ورود | ثبت‌نام</span></a>
+      <button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="cartCount">0</span></button>
+      <button class="lang-btn lat" onclick="toggleLang(this)">EN</button>
+      <button class="burger" onclick="openDrawer()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CINEMATIC HERO ===== -->
+<section class="ab-hero">
+  <video autoplay muted loop playsinline preload="auto" poster="images/hero-alto.jpg">
+    <source src="images/hero.mp4" type="video/mp4">
+  </video>
+  <img class="fallback" src="images/hero-alto.jpg" alt="پیرو">
+  <div class="ab-hero-overlay"></div>
+  <div class="ab-hero-content">
+    <span class="eyebrow lat">ABOUT PIRO · درباره پیرو</span>
+    <h1 class="lat">Simple.<br>Modern.<br>Minimal.</h1>
+    <p class="tagline" data-en="Simple, Modern, Minimal">ساده، مدرن، مینیمال</p>
+  </div>
+</section>
+
+<!-- ===== MANIFESTO ===== -->
+<section class="manifesto reveal">
+  <blockquote>
+    "Beauty has meaning in simplicity."
+    <span class="fa" data-en="We found the meaning of beauty in simplicity">زیبایی را در سادگی معنا کردیم</span>
+  </blockquote>
+  <cite lat>PIRO DESIGN STUDIO · TEHRAN</cite>
+</section>
+
+<!-- ===== WHO WE ARE — full text ===== -->
+<section class="ab-split reveal">
+  <div class="media"><img src="images/alto.jpg" alt="استودیو طراحی پیرو" loading="lazy"></div>
+  <div class="copy">
+    <span class="eyebrow" data-en="Who We Are">چه کسی هستیم</span>
+    <h2 class="lat">A Creative Team <span class="fa">یک تیم خلاق</span></h2>
+    <p data-en="Piro is a creative furniture design and manufacturing team with a special focus on organic forms, high-quality materials, and refined craftsmanship.">پیرو یک تیم خلاق تولید و طراحی مبلمان است که تمرکز ویژه‌ای بر فرم‌های ارگانیک، مواد باکیفیت و مرغوب دارد.</p>
+    <p data-en="Our goal is to create valuable handcrafted products that showcase a blend of beauty and durability — furniture that has a story to tell.">هدف ما ساخت محصولات دست‌ساز ارزشمندی است که تلفیقی از زیبایی و دوام را به نمایش می‌گذارند — مبلمانی که داستانی برای روایت دارند.</p>
+    <p data-en="Inspired by Japandi aesthetics and Scandinavian simplicity, every Piro piece is precisely designed and handcrafted.">با الهام از زیبایی‌شناسی ژاپندی و سادگی اسکاندیناوی، هر قطعه پیرو دقیقاً طراحی و با دست ساخته می‌شود.</p>
+  </div>
+</section>
+
+<!-- ===== THREE PILLARS ===== -->
+<section class="pillars">
+  <div class="pillars-inner">
+    <div class="pillar reveal">
+      <span class="num lat">01 · Philosophy</span>
+      <h3 class="lat">Organic Forms <span class="h3-fa">فرم‌های ارگانیک</span></h3>
+      <p data-en="Our design is inspired by nature — soft lines, human proportions, and joints rooted in the natural world. There are no superfluous elements in our designs.">طراحی ما از طبیعت الهام می‌گیرد — خطوط نرم، تناسبات انسانی و اتصالاتی که در طبیعت ریشه دارند. هیچ عنصر اضافه‌ای در طراحی‌های ما وجود ندارد.</p>
+    </div>
+    <div class="pillar reveal" style="transition-delay:.1s">
+      <span class="num lat">02 · Materials</span>
+      <h3 class="lat">Premium Wood <span class="h3-fa">چوب طبیعی</span></h3>
+      <p data-en="We use only high-quality natural wood. The grain and pattern of each piece of wood is unique, giving a distinct identity to every product.">تنها از چوب طبیعی با کیفیت بالا استفاده می‌کنیم. نقش و موج هر قطعه چوب منحصربه‌فرد است و هویتی جداگانه به هر محصول می‌بخشد.</p>
+    </div>
+    <div class="pillar reveal" style="transition-delay:.2s">
+      <span class="num lat">03 · Craftsmanship</span>
+      <h3 class="lat">Handcrafted <span class="h3-fa">ساخت دست</span></h3>
+      <p data-en="Every Piro piece is made by our artisans. Combining traditional skills with modern techniques creates quality that lasts for generations.">هر قطعه پیرو به دست هنرمندان ما ساخته می‌شود. ترکیب مهارت‌های سنتی با تکنیک‌های مدرن، کیفیتی را خلق می‌کند که نسل‌ها ماندگار است.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESIGN APPROACH split ===== -->
+<section class="ab-split reveal" style="direction:ltr">
+  <div class="copy" style="direction:rtl">
+    <span class="eyebrow" data-en="Design Approach">رویکرد طراحی</span>
+    <h2 class="lat">Japandi & Scandinavian <span class="fa">جپندی + اسکاندیناوی</span></h2>
+    <p data-en="'Japandi' is the magical fusion of Japanese aesthetics and Scandinavian functionalism. This philosophy flows through every line, every joint, and every material choice in Piro's designs.">«جپندی» ترکیب جادویی زیبایی‌شناسی ژاپندی و کاربردگرایی اسکاندیناوی است. این فلسفه در هر خط، هر اتصال و هر انتخاب مواد طراحی‌های پیرو جریان دارد.</p>
+    <p data-en="The result: furniture that is both beautiful and functional — one that not only pleases the eye but improves everyday life.">نتیجه: مبلمانی که هم زیباست و هم کاربردی — که نه تنها چشم را نوازش می‌دهد بلکه زندگی روزمره را بهتر می‌کند.</p>
+    <a href="shop.html" class="btn btn-dark" style="margin-top:10px;align-self:flex-start" data-en="View Products <svg viewBox='0 0 24 24'><path d='M5 12h14M12 5l7 7-7 7'/></svg>">مشاهده محصولات <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="media"><img src="images/sideboard.jpg" alt="طراحی جپندی پیرو" loading="lazy"></div>
+</section>
+
+<!-- ===== CONTACT & ADDRESS ===== -->
+<section class="ab-contact">
+  <div class="ab-contact-inner">
+    <h2 class="lat">Find Us <span class="fa">ما را پیدا کنید</span></h2>
+
+    <div class="ab-contact-col">
+      <h4 data-en="Address">آدرس</h4>
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-en="Tehran, Sa'adatabad">تهران، سعادت‌آباد</span>
+      </p>
+      <p data-en="Near Espinas Palace Hotel">نزدیک هتل اسپیناس پالاس</p>
+      <p data-en="Dida Commercial Complex, 2nd Floor">مجتمع تجاری دیدا، طبقه دوم</p>
+    </div>
+
+    <div class="ab-contact-col">
+      <h4 data-en="Working Hours">ساعات کاری</h4>
+      <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-en="Saturday to Thursday">شنبه تا پنجشنبه</span></p>
+      <p style="direction:ltr;text-align:right" class="lat">۱۰:۰۰ — ۲۱:۰۰</p>
+    </div>
+
+    <div class="ab-contact-col">
+      <h4 data-en="Contact">تماس</h4>
+      <a href="tel:02126746724"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.87a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>021-2674-6724</a>
+      <a href="tel:02126746934">021-2674-6934</a>
+      <a href="mailto:info@pirofurniture.com"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@pirofurniture.com</a>
+      <a href="https://instagram.com/piro_ir" target="_blank"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@piro_ir</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="ab-stats" style="grid-column:1/-1">
+      <div class="ab-stat">
+        <div class="n lat">101<span style="font-size:0.5em;color:var(--burgundy-light)">+</span></div>
+        <div class="l" data-en="Unique Products">محصول منحصربه‌فرد</div>
+      </div>
+      <div class="ab-stat">
+        <div class="n lat">3<span style="font-size:0.5em;color:var(--burgundy-light)">+</span></div>
+        <div class="l" data-en="Years of Design & Craft">سال طراحی و ساخت</div>
+      </div>
+      <div class="ab-stat">
+        <div class="n lat">100<span style="font-size:0.5em;color:var(--burgundy-light)">%</span></div>
+        <div class="l" data-en="Natural Wood">چوب طبیعی</div>
+      </div>
+      <div class="ab-stat">
+        <div class="n lat">∞</div>
+        <div class="l" data-en="Customization Options">امکان شخصی‌سازی</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo lat">PI<b>R</b>O</a>
+      <p data-en="Piro is a creative furniture design and manufacturing team focused on organic forms and high-quality materials.">پیرو یک تیم خلاق تولید و طراحی مبلمان با تمرکز بر فرم‌های ارگانیک و مواد باکیفیت.</p>
+      <div class="socials">
+        <a href="https://instagram.com/piro_ir" target="_blank"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Menu">منو</h4>
+      <ul>
+        <li><a href="index.html" data-en="Home">خانه</a></li>
+        <li><a href="shop.html" data-en="Shop">فروشگاه</a></li>
+        <li><a href="catalogue.html" data-en="Catalogue">کاتالوگ</a></li>
+        <li><a href="#" data-en="Installments">فروش اقساطی</a></li>
+        <li><a href="#" data-en="Partnership">درخواست همکاری</a></li>
+        <li><a href="about.html" data-en="About Us">درباره ما</a></li>
+        <li><a href="#" data-en="Contact Us">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Categories">دسته‌بندی</h4>
+      <ul>
+        <li><a href="shop.html" data-en="Living Room">نشیمن</a></li>
+        <li><a href="shop.html" data-en="Bedroom">سرویس خواب</a></li>
+        <li><a href="shop.html" data-en="Tables">میز</a></li>
+        <li><a href="shop.html" data-en="Console & Sideboard">کنسول و سایدبورد</a></li>
+        <li><a href="shop.html" data-en="Accessories">اکسسوری</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Support">پشتیبانی</h4>
+      <ul>
+        <li><a href="#" data-en="How to Buy">نحوه خرید</a></li>
+        <li><a href="#" data-en="Shipping & Delivery">ارسال و تحویل</a></li>
+        <li><a href="#" data-en="Warranty">گارانتی</a></li>
+        <li><a href="#" data-en="FAQ">سوالات متداول</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4 data-en="Contact">تماس</h4>
+      <div><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-en="Tehran, Sa'adatabad, Dida Complex">تهران، سعادت‌آباد، مجتمع دیدا</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.87a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="lat">021-2674-6724</span></div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-en="Sat–Thu, 10am–9pm">شنبه تا پنجشنبه ۱۰–۲۱</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-en="© 2024 PIRO Furniture — All Rights Reserved">© ۱۴۰۳ پیرو — تمامی حقوق محفوظ است</p>
+    <span class="lat">© 2024 PIRO Furniture — All Rights Reserved</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">×</button>
+  <h4 data-en="Menu">منو</h4>
+  <a href="index.html" data-en="Home">خانه</a>
+  <a href="shop.html" data-en="Shop">فروشگاه</a>
+  <a href="#" data-en="Designers">طراحان</a>
+  <a href="catalogue.html" data-en="Catalogue">کاتالوگ</a>
+  <a href="#" data-en="Installments">فروش اقساطی</a>
+  <a href="about.html" data-en="About Us">درباره ما</a>
+  <a href="#" data-en="Contact">تماس</a>
+</aside>
+
+<script src="assets/main.js"></script>
+<script src="assets/auth.js"></script>
+</body>
+</html>

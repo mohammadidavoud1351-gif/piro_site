@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورود | ثبت‌نام — پیرو PIRO</title>
+<script>
+// Redirect before render to prevent flicker
+(function(){
+  var s=localStorage.getItem('piro_session');
+  if(!s)return;
+  try{var u=JSON.parse(localStorage.getItem('piro_users')||'[]');
+  if(u.some(function(x){return x.mobile===s||x.email===s.toLowerCase();}))location.replace('dashboard.html');}catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.acc-wrap{min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+.acc-visual{background:var(--ink);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:56px;overflow:hidden}
+.acc-visual-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.acc-visual-content{position:relative;z-index:1;color:#fff}
+.acc-visual-logo{font-family:var(--font-lat);font-size:34px;font-weight:500;letter-spacing:.22em;margin-bottom:40px;display:block}
+.acc-visual-logo b{color:var(--burgundy-light);font-weight:500}
+.acc-visual blockquote{font-size:clamp(20px,2.2vw,30px);font-weight:300;line-height:1.5;max-width:360px;opacity:.92}
+.acc-visual blockquote cite{display:block;margin-top:20px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-style:normal;font-family:var(--font-lat)}
+.acc-form-panel{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,80px) clamp(32px,6vw,90px);background:#fff;overflow-y:auto}
+.acc-step{display:none}
+.acc-step.active{display:block}
+.acc-logo-mobile{display:none}
+.acc-headline{font-size:clamp(24px,3vw,34px);font-weight:400;margin-bottom:10px;line-height:1.3}
+.acc-sub{font-size:14.5px;color:var(--grey);margin-bottom:38px;line-height:1.7}
+.f-group{margin-bottom:20px}
+.f-group label{display:block;font-size:13.5px;font-weight:500;margin-bottom:7px;color:var(--ink-soft)}
+.f-group input{width:100%;padding:15px 18px;border:1.5px solid var(--line);font-family:var(--font-fa);font-size:15px;color:var(--ink);background:#fff;transition:border-color .25s,box-shadow .25s;border-radius:4px;outline:none;appearance:none}
+.f-group input:focus{border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(139,38,53,.1)}
+.otp-row{display:flex;gap:10px;justify-content:center;margin:10px 0 6px}
+.otp-row input{width:52px;height:58px;text-align:center;font-size:22px;font-family:var(--font-lat);border:1.5px solid var(--line);border-radius:6px;outline:none;transition:border-color .25s,box-shadow .25s;caret-color:var(--burgundy);padding:0}
+.otp-row input:focus{border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(139,38,53,.1)}
+.f-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-msg{font-size:13.5px;padding:12px 16px;border-radius:4px;margin-bottom:18px;display:none}
+.f-msg.err{background:#fdf0ef;color:#c0392b;border:1px solid #f5c6c2;display:block}
+.f-msg.ok{background:#edf7f0;color:#1a7c3e;border:1px solid #b8e5c8;display:block}
+.acc-btn{width:100%;padding:16px;background:var(--burgundy);color:#fff;font-family:var(--font-fa);font-size:15.5px;font-weight:500;border:none;cursor:pointer;border-radius:4px;transition:background .3s;margin-top:6px}
+.acc-btn:hover{background:var(--burgundy-dark)}
+.otp-timer{text-align:center;font-size:13px;color:var(--grey);margin-top:14px}
+.otp-timer b{font-family:var(--font-lat);color:var(--burgundy)}
+.otp-resend{color:var(--burgundy);cursor:pointer;font-size:13.5px;display:none}
+.otp-resend:hover{text-decoration:underline}
+.acc-progress{display:flex;align-items:center;gap:0;margin-bottom:36px}
+.acc-progress .step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;font-family:var(--font-lat);background:var(--line);color:var(--grey);transition:.3s;flex-shrink:0}
+.acc-progress .step-dot.done{background:var(--burgundy);color:#fff}
+.acc-progress .step-dot.active{background:var(--ink);color:#fff}
+.acc-progress .step-line{flex:1;height:2px;background:var(--line);transition:.3s}
+.acc-progress .step-line.done{background:var(--burgundy)}
+.acc-legal{font-size:12px;color:var(--grey);text-align:center;margin-top:18px;line-height:1.7}
+.acc-legal a{color:var(--burgundy)}
+.welcome-icon{width:72px;height:72px;background:var(--bg-warm);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 0 24px}
+.welcome-icon svg{width:34px;height:34px;stroke:var(--burgundy);fill:none;stroke-width:1.5}
+.otp-demo-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center}
+.otp-demo-box{background:#fff;padding:36px 44px;border-radius:8px;text-align:center;max-width:320px;width:90%;font-family:Vazirmatn,sans-serif}
+.otp-demo-code{font-size:38px;font-weight:700;letter-spacing:14px;font-family:Jost,monospace;color:#8B2635;margin:14px 0 24px;display:block}
+@media(max-width:900px){.acc-wrap{grid-template-columns:1fr}.acc-visual{display:none}.acc-form-panel{min-height:100svh;padding:40px 28px}.acc-logo-mobile{display:block;font-family:var(--font-lat);font-size:28px;font-weight:500;letter-spacing:.22em;margin-bottom:36px;color:var(--ink)}.acc-logo-mobile b{color:var(--burgundy);font-weight:500}}
+@media(max-width:500px){.f-grid-2{grid-template-columns:1fr}.otp-row input{width:44px;height:52px;font-size:19px}}
+</style>
+</head>
+<body>
+<div class="acc-wrap">
+
+  <div class="acc-visual">
+    <img src="images/gordo-living.jpg" alt="پیرو" class="acc-visual-img">
+    <div class="acc-visual-content">
+      <a href="index.html" class="acc-visual-logo">PI<b>R</b>O</a>
+      <blockquote data-en="Where wood tells stories<cite>جایی که چوب داستان می‌گوید</cite>">جایی که چوب داستان می‌گوید<cite>Where wood tells stories</cite></blockquote>
+    </div>
+  </div>
+
+  <div class="acc-form-panel">
+    <a href="index.html" class="acc-logo-mobile">PI<b>R</b>O</a>
+
+    <div class="acc-progress" id="accProgress">
+      <div class="step-dot active" id="pd1">۱</div>
+      <div class="step-line" id="pl1"></div>
+      <div class="step-dot" id="pd2">۲</div>
+      <div class="step-line" id="pl2"></div>
+      <div class="step-dot" id="pd3">۳</div>
+    </div>
+
+    <div class="acc-step active" id="step1">
+      <h2 class="acc-headline" data-en="Sign In | Register">ورود | ثبت‌نام</h2>
+      <p class="acc-sub" data-en="Enter your mobile number or email">شماره موبایل یا ایمیل خود را وارد کنید</p>
+      <div id="msg1" class="f-msg"></div>
+      <div class="f-group">
+        <label for="inp_contact" data-en="Mobile or Email">موبایل یا ایمیل</label>
+        <input type="text" id="inp_contact" placeholder="09xxxxxxxxx یا email@..." autocomplete="username">
+      </div>
+      <button class="acc-btn" onclick="step1Next()" data-en="Continue">ادامه</button>
+      <p class="acc-legal" data-en="By continuing, you agree to Piro's <a href='#'>Terms & Conditions</a> and <a href='#'>Privacy Policy</a>.">با ادامه، <a href="#">قوانین و مقررات</a> و <a href="#">حریم خصوصی</a> پیرو را می‌پذیرید.</p>
+    </div>
+
+    <div class="acc-step" id="step2">
+      <h2 class="acc-headline" data-en="Enter Verification Code">کد تأیید را وارد کنید</h2>
+      <p class="acc-sub" data-en="Enter the 5-digit code sent to <span id='contactDisplay'">کد ۵ رقمی ارسال‌شده به <span id="contactDisplay" style="font-family:Jost,sans-serif;direction:ltr;display:inline-block;font-weight:600;color:var(--ink)"></span> را وارد کنید</p>
+      <div id="msg2" class="f-msg"></div>
+      <div class="otp-row" id="otpRow">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+      </div>
+      <div class="otp-timer" id="otpTimer" data-en="Resend code in <b id='timerNum'>01:30</b>">ارسال مجدد کد تا <b id="timerNum">01:30</b></div>
+      <div style="text-align:center;margin-top:8px"><span class="otp-resend" id="otpResend" onclick="resendOtp()" data-en="Resend Code">ارسال مجدد کد</span></div>
+      <button class="acc-btn" style="margin-top:22px" onclick="step2Next()" data-en="Verify & Continue">تأیید و ادامه</button>
+      <button onclick="goStep(1)" style="width:100%;margin-top:10px;padding:12px;background:none;border:1.5px solid var(--line);border-radius:4px;cursor:pointer;font-family:var(--font-fa);font-size:14px;color:var(--ink-soft)" data-en="Back">بازگشت</button>
+    </div>
+
+    <div class="acc-step" id="step3">
+      <h2 class="acc-headline" data-en="Complete Your Profile">تکمیل اطلاعات</h2>
+      <p class="acc-sub" data-en="Please complete your information to create your account">لطفاً اطلاعات خود را تکمیل کنید تا حساب شما ساخته شود</p>
+      <div id="msg3" class="f-msg"></div>
+      <div class="f-grid-2">
+        <div class="f-group"><label for="inp_fname" data-en="First Name">نام</label><input type="text" id="inp_fname" placeholder="نام" autocomplete="given-name"></div>
+        <div class="f-group"><label for="inp_lname" data-en="Last Name">نام خانوادگی</label><input type="text" id="inp_lname" placeholder="نام خانوادگی" autocomplete="family-name"></div>
+      </div>
+      <div class="f-group">
+        <label for="inp_nid" data-en="National ID">کد ملی</label>
+        <input type="text" id="inp_nid" placeholder="۱۰ رقم" maxlength="10" inputmode="numeric">
+      </div>
+      <div class="f-group">
+        <label for="inp_email2" data-en="Email <small style='color:var(--grey);font-weight:400'>(Optional)</small>">ایمیل <small style="color:var(--grey);font-weight:400">(اختیاری)</small></label>
+        <input type="email" id="inp_email2" placeholder="email@example.com" autocomplete="email">
+      </div>
+      <button class="acc-btn" onclick="step3Register()" data-en="Create Account">ساخت حساب کاربری</button>
+    </div>
+
+    <div class="acc-step" id="step4">
+      <div class="welcome-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2 class="acc-headline" id="welcomeMsg">خوش آمدید!</h2>
+      <p class="acc-sub" id="welcomeSub">به دنیای پیرو خوش آمدید.</p>
+      <a href="dashboard.html" class="acc-btn" style="display:flex;justify-content:center;text-decoration:none;margin-top:0" data-en="Go to My Dashboard">ورود به داشبورد من</a>
+      <div style="text-align:center;margin-top:16px"><a href="index.html" style="font-size:14px;color:var(--grey)" data-en="Back to Home">بازگشت به صفحه اصلی</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/auth.js"></script>
+<script>
+var currentContact='', isExistingUser=false;
+
+function goStep(n){
+  document.querySelectorAll('.acc-step').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('step'+n).classList.add('active');
+  updateProgress(n); clearMsg();
+}
+function updateProgress(n){
+  var dots=[['pd1',1],['pd2',2],['pd3',3]];
+  dots.forEach(function(x){
+    var d=document.getElementById(x[0]),i=x[1];
+    d.className='step-dot'+(i<n?' done':i===n?' active':'');
+  });
+  var lines=[['pl1',1],['pl2',2]];
+  lines.forEach(function(x){
+    var l=document.getElementById(x[0]),i=x[1];
+    l.className='step-line'+(i<n?' done':'');
+  });
+  document.getElementById('accProgress').style.display=n===4?'none':'flex';
+}
+function showMsg(step,text,type){
+  var el=document.getElementById('msg'+step);
+  if(!el)return; el.textContent=text; el.className='f-msg '+type;
+}
+function clearMsg(){document.querySelectorAll('.f-msg').forEach(function(e){e.className='f-msg';});}
+
+function showOtpModal(code,contact){
+  var m=document.createElement('div');
+  m.className='otp-demo-modal';
+  m.innerHTML='<div class="otp-demo-box">'
+    +'<div style="font-size:13px;color:#8A8A8A;margin-bottom:8px;">کد تأیید ارسال‌شده به</div>'
+    +'<div style="font-size:14px;font-weight:600;margin-bottom:16px;">'+contact+'</div>'
+    +'<div style="font-size:12px;color:#8A8A8A;margin-bottom:4px;">کد شما (دمو — نسخه واقعی SMS ارسال می‌شود):</div>'
+    +'<span class="otp-demo-code">'+code+'</span>'
+    +'<button onclick="this.closest(\'.otp-demo-modal\').remove()" style="background:#8B2635;color:#fff;border:none;padding:12px 32px;font-size:15px;cursor:pointer;border-radius:4px;font-family:Vazirmatn,sans-serif;">باشه، فهمیدم</button>'
+    +'</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click',function(e){if(e.target===m)m.remove();});
+}
+
+function step1Next(){
+  var contact=document.getElementById('inp_contact').value.trim();
+  if(!contact){showMsg(1,'لطفاً موبایل یا ایمیل را وارد کنید.','err');return;}
+  if(!PiroAuth.validEmail(contact)&&!PiroAuth.validMobile(contact)){
+    showMsg(1,'موبایل باید با ۰۹ شروع و ۱۱ رقم باشد، یا یک ایمیل معتبر وارد کنید.','err');return;
+  }
+  currentContact=contact;
+  var r=PiroAuth.sendOtp(contact);
+  if(!r.ok){showMsg(1,r.msg,'err');return;}
+  setTimeout(function(){showOtpModal(r.code,contact);},300);
+  document.getElementById('contactDisplay').textContent=contact;
+  isExistingUser=PiroAuth.users().some(function(u){return u.email===contact.toLowerCase()||u.mobile===contact;});
+  goStep(2); startTimer();
+  setTimeout(function(){var f=document.querySelector('#otpRow input');if(f)f.focus();},200);
+}
+
+var boxes;
+document.addEventListener('DOMContentLoaded',function(){
+  boxes=document.querySelectorAll('.otp-row input');
+  boxes.forEach(function(box,i){
+    box.addEventListener('input',function(){
+      var v=box.value.replace(/\D/g,'');
+      box.value=v?v[0]:'';
+      if(v&&i<boxes.length-1)boxes[i+1].focus();
+    });
+    box.addEventListener('keydown',function(e){
+      if(e.key==='Backspace'&&!box.value&&i>0)boxes[i-1].focus();
+    });
+    box.addEventListener('paste',function(e){
+      e.preventDefault();
+      var paste=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'');
+      paste.split('').slice(0,5).forEach(function(ch,j){if(boxes[j])boxes[j].value=ch;});
+      var next=Math.min(paste.length,4);
+      if(boxes[next])boxes[next].focus();
+    });
+  });
+  // redirect handled in <head> — no flicker
+});
+
+var timerInterval;
+function startTimer(){
+  var secs=90;
+  document.getElementById('otpResend').style.display='none';
+  document.getElementById('otpTimer').style.display='block';
+  clearInterval(timerInterval);
+  timerInterval=setInterval(function(){
+    secs--;
+    var mn=String(Math.floor(secs/60)).padStart(2,'0');
+    var sc=String(secs%60).padStart(2,'0');
+    document.getElementById('timerNum').textContent=mn+':'+sc;
+    if(secs<=0){
+      clearInterval(timerInterval);
+      document.getElementById('otpTimer').style.display='none';
+      document.getElementById('otpResend').style.display='inline';
+    }
+  },1000);
+}
+function resendOtp(){
+  var r=PiroAuth.sendOtp(currentContact);
+  if(r.ok){
+    showOtpModal(r.code,currentContact); startTimer();
+    document.querySelectorAll('.otp-row input').forEach(function(b){b.value='';});
+    var f=document.querySelector('.otp-row input'); if(f)f.focus();
+  }
+}
+
+function step2Next(){
+  var bx=document.querySelectorAll('.otp-row input');
+  var code=Array.from(bx).map(function(b){return b.value;}).join('');
+  if(code.length<5){showMsg(2,'کد ۵ رقمی را کامل وارد کنید.','err');return;}
+  if(!PiroAuth.verifyOtp(code)){showMsg(2,'کد وارد شده اشتباه است.','err');return;}
+  clearInterval(timerInterval);
+  if(isExistingUser){
+    var u=PiroAuth.users().find(function(u){return u.email===currentContact.toLowerCase()||u.mobile===currentContact;});
+    if(u){localStorage.setItem('piro_session',currentContact);showWelcome(u,false);}
+  } else {
+    if(PiroAuth.validEmail(currentContact)){var el=document.getElementById('inp_email2');if(el)el.value=currentContact;}
+    goStep(3);
+  }
+}
+function step3Register(){
+  var firstName=document.getElementById('inp_fname').value.trim();
+  var lastName=document.getElementById('inp_lname').value.trim();
+  var nationalId=document.getElementById('inp_nid').value.trim();
+  var contact=currentContact;
+  var r=PiroAuth.register({firstName:firstName,lastName:lastName,nationalId:nationalId,contact:contact,password:'_otp_verified_'});
+  if(!r.ok){showMsg(3,r.msg,'err');return;}
+  showWelcome(r.user,true);
+}
+function showWelcome(u,isNew){
+  document.getElementById('welcomeMsg').textContent='خوش آمدی، '+u.firstName+' عزیز!';
+  document.getElementById('welcomeSub').textContent=isNew
+    ?'حساب کاربری شما با موفقیت ساخته شد. به دنیای پیرو خوش آمدید.'
+    :'با موفقیت وارد شدید. به دنیای پیرو خوش آمدید.';
+  goStep(4);
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  var active=document.querySelector('.acc-step.active');
+  if(!active)return;
+  if(active.id==='step1')step1Next();
+  if(active.id==='step2')step2Next();
+  if(active.id==='step3')step3Register();
+});
+</script>
+</body>
+</html>
